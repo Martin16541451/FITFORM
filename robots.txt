@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://TON-SITE.netlify.app/sitemap.xml

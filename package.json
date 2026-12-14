@@ -1,0 +1,16 @@
+{
+  "name": "fitform-style-generator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Générateur de tenues à partir d'une pièce photographiée.",
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "busboy": "^1.6.0",
+    "openai": "^4.77.0"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.38.1"
+  }
+}

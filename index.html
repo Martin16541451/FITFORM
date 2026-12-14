@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FITFORM — Ton style. Ta pièce. Le look complet.</title>
+  <meta name="description" content="Photographie une pièce de ta tenue, choisis ton univers mode et découvre une tenue complète avec chaussures, pantalon et accessoires à retrouver en ligne.">
+  <meta name="theme-color" content="#11110f">
+  <meta name="robots" content="index,follow">
+  <!-- Google Search Console : remplace le contenu par ton jeton de validation HTML -->
+  <meta name="google-site-verification" content="REMPLACE_PAR_TON_CODE_GOOGLE_SEARCH_CONSOLE">
+  <link rel="canonical" href="https://TON-SITE.netlify.app/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:title" content="FITFORM — Compose ton look">
+  <meta property="og:description" content="Une pièce, un univers, une tenue complète.">
+  <meta property="og:type" content="website">
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="wordmark" href="/">FIT<span>FORM</span><i>®</i></a>
+    <div class="top-note"><span class="live-dot"></span> YOUR PERSONAL LOOK ENGINE</div>
+    <a class="top-link" href="#how">COMMENT ÇA MARCHE <b>↗</b></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">01 / STYLE IS PERSONAL</p>
+        <h1>UNE PIÈCE.<br>UN <em>UNIVERS.</em><br>UN LOOK COMPLET.</h1>
+        <p class="hero-sub">Montre-nous ce que tu portes déjà. On construit le reste autour.</p>
+        <a class="scroll-cue" href="#studio"><span>↓</span> SCROLL TO STYLE</a>
+      </div>
+      <div class="hero-art" aria-label="Composition éditoriale mode">
+        <div class="art-stamp">FITFORM<br>STUDIO — 026</div>
+        <div class="art-circle"></div>
+        <div class="art-figure"><div class="figure-head"></div><div class="figure-body"></div><div class="figure-leg left"></div><div class="figure-leg right"></div></div>
+        <div class="art-caption">THE<br>NEW<br>UNIFORM.</div>
+        <div class="art-index">LOOK Nº 001 — DAILY EDITION</div>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="Styles disponibles"><div>IT BOY ✳ STOCKHOLM ✳ VINTAGE ✳ CASUAL ✳ OLD MONEY ✳ STREETWEAR ✳ MINIMAL ✳</div></section>
+
+    <section class="studio section" id="studio">
+      <div class="section-head">
+        <div><p class="eyebrow">02 / THE LOOK BUILDER</p><h2>BUILD YOUR<br><em>UNIFORM.</em></h2></div>
+        <p class="section-aside">Ton vêtement est le point de départ.<br>Le reste, on s'en occupe.</p>
+      </div>
+      <form id="look-form" class="builder">
+        <div class="step-label"><span>01</span> CHOISIS TON UNIVERS</div>
+        <div class="style-grid" role="group" aria-label="Choisir un style">
+          <button type="button" class="style-card active" data-style="Stockholm"><span class="style-no">A / 01</span><strong>STOCKHOLM</strong><small>Clean · Scandi · Relaxed</small><span class="style-arrow">↗</span></button>
+          <button type="button" class="style-card" data-style="It boy"><span class="style-no">A / 02</span><strong>IT BOY</strong><small>Statement · Trend · Cool</small><span class="style-arrow">↗</span></button>
+          <button type="button" class="style-card" data-style="Vintage"><span class="style-no">A / 03</span><strong>VINTAGE</strong><small>Retro · Seconde main · Unique</small><span class="style-arrow">↗</span></button>
+          <button type="button" class="style-card" data-style="Casual"><span class="style-no">A / 04</span><strong>CASUAL</strong><small>Easy · Everyday · Comfy</small><span class="style-arrow">↗</span></button>
+          <button type="button" class="style-card" data-style="Old money"><span class="style-no">A / 05</span><strong>OLD MONEY</strong><small>Classic · Tailored · Timeless</small><span class="style-arrow">↗</span></button>
+          <button type="button" class="style-card" data-style="Streetwear"><span class="style-no">A / 06</span><strong>STREETWEAR</strong><small>Urban · Oversized · Bold</small><span class="style-arrow">↗</span></button>
+        </div>
+
+        <div class="step-label upload-label"><span>02</span> AJOUTE TA PIÈCE</div>
+        <label class="upload-zone" for="garment">
+          <input id="garment" type="file" accept="image/png,image/jpeg,image/webp">
+          <div class="upload-icon">＋</div>
+          <div class="upload-text"><strong>DROP TON VÊTEMENT ICI</strong><span>ou clique pour choisir une photo · JPG, PNG, WEBP</span></div>
+          <div class="upload-preview" id="preview"><span>NO<br>IMAGE</span></div>
+        </label>
+        <div class="upload-meta"><span>PHOTO D'UN PULL, T-SHIRT, PANTALON, VESTE…</span><span id="file-name">0 / 1 FILE</span></div>
+
+        <div class="preferences">
+          <div><label class="field-label" for="budget">BUDGET POUR LE RESTE DU LOOK</label>
+            <select id="budget"><option value="petit budget (moins de 150 €)">Moins de 150 €</option><option value="150 à 300 €" selected>150 — 300 €</option><option value="300 à 600 €">300 — 600 €</option><option value="budget flexible">Flexible</option></select></div>
+          <div><label class="field-label" for="fit">COUPE PRÉFÉRÉE</label>
+            <select id="fit"><option value="relaxed / ample">Relaxed / ample</option><option value="regular">Regular</option><option value="oversized">Oversized</option><option value="peu importe">Surprends-moi</option></select></div>
+        </div>
+        <button class="generate-btn" type="submit"><span>GÉNÉRER MON LOOK</span><b>↗</b></button>
+        <p class="privacy-note">La photo est envoyée au service d'analyse pour créer ta proposition. Évite d'inclure ton visage ou des informations personnelles.</p>
+      </form>
+    </section>
+
+    <section class="results section" id="results" hidden>
+      <div class="section-head result-head"><div><p class="eyebrow">03 / YOUR PERSONAL EDIT</p><h2>THE COMPLETE<br><em>LOOK.</em></h2></div><button id="reset" class="reset-btn">↺ RECOMMENCER</button></div>
+      <div id="result-content"></div>
+    </section>
+
+    <section class="manifesto section" id="how">
+      <p class="eyebrow">04 / THE FITFORM METHOD</p>
+      <div class="manifesto-grid">
+        <h2>GOOD STYLE<br>ISN'T ABOUT<br><em>MORE.</em></h2>
+        <div class="method-list">
+          <div><span>01</span><p><strong>START WITH ONE PIECE</strong><br>Un vêtement que tu possèdes déjà devient la base du look.</p></div>
+          <div><span>02</span><p><strong>PICK YOUR DIRECTION</strong><br>Stockholm, vintage, it boy… choisis l'énergie que tu veux.</p></div>
+          <div><span>03</span><p><strong>MAKE IT YOURS</strong><br>Découvre les pièces complémentaires et les liens pour les retrouver.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><a class="wordmark" href="/">FIT<span>FORM</span><i>®</i></a><span>BUILT AROUND YOUR PIECE.</span><span>© 2026 FITFORM STUDIO</span></footer>
+  <script src="/app.js"></script>
+</body>
+</html>
