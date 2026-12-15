@@ -45,13 +45,24 @@ export default async function generateLook(request) {
     return json({ error: 'Format non pris en charge. Choisis une photo JPG, PNG ou WebP.' }, 400);
   }
 
+  const gatewayKey = process.env.NETLIFY_AI_GATEWAY_KEY;
+  const gatewayUrl = process.env.NETLIFY_AI_GATEWAY_URL;
+  if (!gatewayKey || !gatewayUrl) {
+    console.error('generate-look: configuration de la passerelle IA indisponible');
+    return json({ error: 'Le service de génération est indisponible sur ce déploiement.' }, 503);
+  }
+
   const style = preference(form, 'style', 'Stockholm', 40);
   const budget = preference(form, 'budget', '150 à 300 €', 60);
   const fit = preference(form, 'fit', 'relaxed / ample', 40);
   const prompt = `Tu es styliste et personal shopper pour une application de mode française. Identifie le vêtement principal sur la photo : couleur, matière et coupe si visibles. Compose une tenue complète en français autour de cette pièce, dans le style « ${style} », avec un budget de ${budget} pour les pièces ajoutées et une coupe préférée « ${fit} ». Propose des pièces génériques et accessibles, sans inventer de référence précise, de prix ni de stock. Inclus au minimum un pantalon, des chaussures et un accessoire, puis une couche supplémentaire si utile. Retourne uniquement un objet JSON au format suivant : {"title":"titre court","description":"deux phrases sur l’harmonie du look","detected_item":"description du vêtement photographié","items":[{"category":"catégorie de la pièce","name":"type de pièce, couleur ou coupe","reason":"pourquoi cette pièce fonctionne"}],"styling_tip":"conseil concret de combinaison"}.`;
 
   try {
-    const client = new GoogleGenAI({});
+    const client = new GoogleGenAI({
+      vertexai: false,
+      apiKey: gatewayKey,
+      httpOptions: { baseUrl: gatewayUrl.replace(/\/$/, '') }
+    });
     const response = await client.models.generateContent({
       model: 'gemini-3.8-flash',
       contents: [{
